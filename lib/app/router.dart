@@ -2,23 +2,34 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:taxila_one/app/routes.dart';
 import 'package:taxila_one/app/shell/app_shell.dart';
 import 'package:taxila_one/core/settings/settings_providers.dart';
 import 'package:taxila_one/core/widgets/pending_screen.dart';
+import 'package:taxila_one/features/courses/presentation/course_form_screen.dart';
+import 'package:taxila_one/features/courses/presentation/course_list_screen.dart';
 import 'package:taxila_one/features/home/presentation/home_screen.dart';
+import 'package:taxila_one/features/more/presentation/about_screen.dart';
+import 'package:taxila_one/features/more/presentation/more_screen.dart';
 import 'package:taxila_one/features/onboarding/presentation/welcome_screen.dart';
+import 'package:taxila_one/features/profile/presentation/profile_form_screen.dart';
+import 'package:taxila_one/features/timetable/presentation/slot_form_screen.dart';
+import 'package:taxila_one/features/timetable/presentation/timetable_screen.dart';
 import 'package:taxila_one/l10n/l10n.dart';
+
+export 'package:taxila_one/app/routes.dart';
 
 part 'router.g.dart';
 
-abstract final class Routes {
-  static const welcome = '/welcome';
-  static const home = '/home';
-  static const timetable = '/timetable';
-  static const attendance = '/attendance';
-  static const grades = '/grades';
-  static const more = '/more';
-}
+final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+/// A full-screen page above the tab bar (forms and details).
+GoRoute _page(String path, Widget Function(GoRouterState state) build) =>
+    GoRoute(
+      path: path,
+      parentNavigatorKey: _rootKey,
+      builder: (context, state) => build(state),
+    );
 
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
@@ -35,6 +46,7 @@ GoRouter router(Ref ref) {
     ..onDispose(onboarded.dispose);
 
   final router = GoRouter(
+    navigatorKey: _rootKey,
     initialLocation: Routes.home,
     refreshListenable: onboarded,
     redirect: (context, state) {
@@ -47,6 +59,13 @@ GoRouter router(Ref ref) {
       GoRoute(
         path: Routes.welcome,
         builder: (context, state) => const WelcomeScreen(),
+        routes: [
+          GoRoute(
+            path: 'profile',
+            builder: (context, state) =>
+                const ProfileFormScreen(mode: ProfileFormMode.setup),
+          ),
+        ],
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
@@ -63,8 +82,24 @@ GoRouter router(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.timetable,
-                builder: (context, state) =>
-                    PendingScreen(title: context.l10n.navTimetable),
+                builder: (context, state) => const TimetableScreen(),
+                routes: [
+                  _page(
+                    'new',
+                    (state) => SlotFormScreen(
+                      initialWeekday: int.tryParse(
+                        state.uri.queryParameters['weekday'] ?? '',
+                      ),
+                    ),
+                  ),
+                  _page(
+                    'slot/:id',
+                    (state) => SlotFormScreen(
+                      slotId:
+                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -90,8 +125,27 @@ GoRouter router(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.more,
-                builder: (context, state) =>
-                    PendingScreen(title: context.l10n.navMore),
+                builder: (context, state) => const MoreScreen(),
+                routes: [
+                  _page('courses', (_) => const CourseListScreen()),
+                  _page('courses/new', (_) => const CourseFormScreen()),
+                  _page(
+                    'courses/:id',
+                    (state) => CourseFormScreen(
+                      courseId:
+                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+                    ),
+                  ),
+                  _page(
+                    'profile',
+                    (_) => const ProfileFormScreen(mode: ProfileFormMode.edit),
+                  ),
+                  _page(
+                    'own-data',
+                    (_) => const ProfileFormScreen(mode: ProfileFormMode.setup),
+                  ),
+                  _page('about', (_) => const AboutScreen()),
+                ],
               ),
             ],
           ),

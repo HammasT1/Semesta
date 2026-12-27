@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meta/meta.dart';
 import 'package:taxila_one/app/app.dart';
 import 'package:taxila_one/core/clock.dart';
 import 'package:taxila_one/core/database/app_database.dart';
 import 'package:taxila_one/core/database/database_providers.dart';
+import 'package:taxila_one/core/demo/demo_seeder.dart';
 import 'package:taxila_one/core/settings/app_settings.dart';
 import 'package:taxila_one/core/settings/settings_providers.dart';
 import 'package:taxila_one/core/settings/settings_store.dart';
 import 'package:taxila_one/core/theme/app_theme.dart';
+import 'package:taxila_one/core/time/ticker.dart';
 import 'package:taxila_one/l10n/l10n.dart';
 
 import 'test_database.dart';
@@ -56,10 +59,13 @@ Future<void> pumpThemed(
 
 /// The whole app with in-memory databases and settings.
 class TestApp {
-  TestApp({AppSettings settings = const AppSettings()})
-    : settingsStore = InMemorySettingsStore(settings);
+  TestApp({
+    AppSettings settings = const AppSettings(),
+    this.overrides = const [],
+  }) : settingsStore = InMemorySettingsStore(settings);
 
   final InMemorySettingsStore settingsStore;
+  final List<Override> overrides;
   final Map<DataMode, AppDatabase> databases = {
     for (final mode in DataMode.values) mode: memoryDatabase(),
   };
@@ -70,7 +76,9 @@ class TestApp {
         overrides: [
           settingsStoreProvider.overrideWithValue(settingsStore),
           clockProvider.overrideWithValue(() => testNow),
+          minuteTickerProvider.overrideWith((ref) => Stream.value(testNow)),
           databaseProvider.overrideWith((ref, mode) => databases[mode]!),
+          ...overrides,
         ],
         child: const TaxilaOneApp(),
       ),
@@ -96,13 +104,26 @@ void testAppWidgets(
   Future<void> Function(WidgetTester tester, TestApp app) body, {
   AppSettings settings = const AppSettings(),
   Size size = phoneSize,
+  Future<void> Function(TestApp app)? seed,
+  List<Override> overrides = const [],
 }) {
   testWidgets(description, (tester) async {
     useSurface(tester, size);
-    final app = TestApp(settings: settings);
+    final app = TestApp(settings: settings, overrides: overrides);
+    if (seed != null) await tester.runAsync(() => seed(app));
     await app.pump(tester);
     await tester.pumpAndSettle();
     await body(tester, app);
     await app.dispose(tester);
   });
 }
+
+/// Seeds the demo database, for tests that start in demo mode.
+Future<void> seedDemo(TestApp app) =>
+    DemoSeeder(app.databases[DataMode.demo]!, now: testNow).seed();
+
+const demoSettings = AppSettings(dataMode: DataMode.demo);
+const personalSettings = AppSettings(dataMode: DataMode.personal);
+
+/// Rect of [finder]'s first widget, for "visible without scrolling" checks.
+Rect rectOf(WidgetTester tester, Finder finder) => tester.getRect(finder.first);

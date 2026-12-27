@@ -28,6 +28,7 @@ class SafetyMarginStrip extends StatelessWidget {
     required this.outlook,
     required this.courseLabel,
     this.dense = false,
+    this.leading,
     super.key,
   });
 
@@ -36,8 +37,11 @@ class SafetyMarginStrip extends StatelessWidget {
   /// Used in the screen-reader description, e.g. "CS-303 Operating Systems".
   final String courseLabel;
 
-  /// One-line variant for lists.
+  /// Compact variant for lists.
   final bool dense;
+
+  /// Shown before the ruler in the dense variant, e.g. the course code.
+  final Widget? leading;
 
   /// Signed margin: positive = classes that can be missed, negative =
   /// classes that must be attended.
@@ -95,7 +99,16 @@ class SafetyMarginStrip extends StatelessWidget {
       content = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ruler,
+          if (leading case final leading?)
+            Row(
+              children: [
+                leading,
+                const SizedBox(width: Spacing.md),
+                Expanded(child: ruler),
+              ],
+            )
+          else
+            ruler,
           const SizedBox(height: Spacing.xs),
           Wrap(
             spacing: Spacing.sm,

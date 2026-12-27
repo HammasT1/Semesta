@@ -25,6 +25,14 @@ class DriftProfileRepository implements ProfileRepository {
           .map((row) => row == null ? null : _toEntity(row));
 
   @override
+  Future<Profile?> load() => guardStorage('load profile', () async {
+    final row = await (_db.select(
+      _db.profiles,
+    )..where((p) => p.id.equals(_rowId))).getSingleOrNull();
+    return row == null ? null : _toEntity(row);
+  });
+
+  @override
   Future<void> save(Profile profile) => guardStorage(
     'save profile',
     () => _db

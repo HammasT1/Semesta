@@ -21,6 +21,23 @@ abstract final class AppConfig {
   static const Color brandAccent = Color(0xFF8A6A1F); // brass
   static const Color brandAccentDark = Color(0xFFE3C27A);
 
+  /// Suggestions for the department field. Students can type any name,
+  /// so an incomplete or outdated list never blocks anyone.
+  static const List<String> departmentSuggestions = [
+    'Civil Engineering',
+    'Computer Engineering',
+    'Computer Science',
+    'Electrical Engineering',
+    'Electronics Engineering',
+    'Energy Engineering',
+    'Environmental Engineering',
+    'Industrial Engineering',
+    'Mechanical Engineering',
+    'Mechatronics Engineering',
+    'Software Engineering',
+    'Telecommunication Engineering',
+  ];
+
   /// IANA time zone used for scheduling reminders.
   static const String timeZone = 'Asia/Karachi';
 }

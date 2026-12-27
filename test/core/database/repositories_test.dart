@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taxila_one/core/database/app_database.dart';
 import 'package:taxila_one/core/errors/app_failure.dart';
@@ -5,10 +6,15 @@ import 'package:taxila_one/features/attendance/data/drift_attendance_repository.
 import 'package:taxila_one/features/attendance/domain/attendance.dart';
 import 'package:taxila_one/features/courses/data/drift_course_repository.dart';
 import 'package:taxila_one/features/courses/domain/course.dart';
+import 'package:taxila_one/features/deadlines/data/drift_deadline_repository.dart';
+import 'package:taxila_one/features/deadlines/domain/deadline.dart';
 import 'package:taxila_one/features/policy/data/drift_policy_repository.dart';
 import 'package:taxila_one/features/policy/domain/academic_policy.dart';
 import 'package:taxila_one/features/profile/data/drift_profile_repository.dart';
 import 'package:taxila_one/features/profile/domain/profile.dart';
+import 'package:taxila_one/features/results/data/drift_results_repository.dart';
+import 'package:taxila_one/features/timetable/data/drift_timetable_repository.dart';
+import 'package:taxila_one/features/timetable/domain/timetable_slot.dart';
 
 import '../../helpers/test_database.dart';
 
@@ -200,5 +206,92 @@ void main() {
       expect(saved?.semester, 6);
       expect(await db.select(db.profiles).get(), hasLength(1));
     });
+  });
+
+  group('TimetableRepository', () {
+    TimetableSlot slotFor(int courseId) => TimetableSlot(
+      id: 0,
+      courseId: courseId,
+      weekday: DateTime.tuesday,
+      startMinute: 600,
+      endMinute: 680,
+      room: ' Room 1 ',
+      kind: SessionKind.lab,
+    );
+
+    test('inserts, updates, orders and deletes', () async {
+      final courseId = await DriftCourseRepository(db).add(draft);
+      final repo = DriftTimetableRepository(db);
+      final id = await repo.save(slotFor(courseId));
+      await repo.save(
+        slotFor(courseId).copyWith(weekday: DateTime.monday, startMinute: 500),
+      );
+      final slots = await repo.watchAll().first;
+      expect(slots.map((s) => s.weekday), [DateTime.monday, DateTime.tuesday]);
+      expect(slots.last.room, 'Room 1');
+      expect(slots.last.kind, SessionKind.lab);
+
+      await repo.save(slots.last.copyWith(room: 'Lab 2'));
+      expect((await repo.watchAll().first).last.room, 'Lab 2');
+
+      await repo.delete(id);
+      expect(await repo.watchAll().first, hasLength(1));
+    });
+
+    test('rejects a slot that ends before it starts', () async {
+      final courseId = await DriftCourseRepository(db).add(draft);
+      await expectLater(
+        DriftTimetableRepository(db)
+            .save(slotFor(courseId).copyWith(endMinute: 600)),
+        throwsA(isA<ValidationFailure>()),
+      );
+    });
+
+    test('updating a deleted slot is NotFound', () async {
+      final courseId = await DriftCourseRepository(db).add(draft);
+      await expectLater(
+        DriftTimetableRepository(db).save(slotFor(courseId).copyWith(id: 77)),
+        throwsA(isA<NotFoundFailure>()),
+      );
+    });
+  });
+
+  group('DeadlineRepository', () {
+    test('open deadlines exclude completed ones, soonest first', () async {
+      Future<void> add(String title, DateTime due, {bool done = false}) => db
+          .into(db.deadlines)
+          .insert(
+            DeadlinesCompanion.insert(
+              kind: DeadlineKind.quiz,
+              title: title,
+              dueAt: due,
+              priority: DeadlinePriority.normal,
+              completedAt: Value(done ? due : null),
+            ),
+          );
+      await add('later', DateTime(2026, 10, 20));
+      await add('done', DateTime(2026, 10, 15), done: true);
+      await add('sooner', DateTime(2026, 10, 16));
+      final open = await DriftDeadlineRepository(db).watchOpen().first;
+      expect(open.map((d) => d.title), ['sooner', 'later']);
+    });
+  });
+
+  test('ResultsRepository orders by semester then code', () async {
+    for (final (sem, code) in [(2, 'B'), (1, 'Z'), (1, 'A')]) {
+      await db
+          .into(db.semesterResults)
+          .insert(
+            SemesterResultsCompanion.insert(
+              semester: sem,
+              courseCode: code,
+              courseTitle: code,
+              creditHours: 3,
+              grade: 'A',
+            ),
+          );
+    }
+    final results = await DriftResultsRepository(db).watchAll().first;
+    expect(results.map((r) => r.courseCode), ['A', 'Z', 'B']);
   });
 }

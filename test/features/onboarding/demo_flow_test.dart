@@ -39,7 +39,10 @@ void main() {
     settings: const AppSettings(dataMode: DataMode.personal),
     (tester, app) async {
       expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.text('No courses yet'), findsOneWidget);
+      expect(
+        find.text('Add your courses to see your next class here.'),
+        findsOneWidget,
+      );
     },
   );
 

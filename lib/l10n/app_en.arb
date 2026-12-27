@@ -1,25 +1,24 @@
 {
   "@@locale": "en",
-
   "unofficialProject": "Unofficial student project",
-  "@unofficialProject": {"description": "Shown on welcome and about screens. Not affiliated with the university."},
+  "@unofficialProject": {
+    "description": "Shown on welcome and about screens. Not affiliated with the university."
+  },
   "unofficialProjectDetail": "Not affiliated with or endorsed by UET Taxila. Never enter your AMSYS password here.",
   "estimateDisclaimer": "Estimate, confirm with your department",
   "demoBadge": "Demo",
-  "@demoBadge": {"description": "Badge shown while the app shows fictional demo data."},
+  "@demoBadge": {
+    "description": "Badge shown while the app shows fictional demo data."
+  },
   "demoBadgeSemantics": "Showing fictional demo data",
-
   "welcomeTagline": "Attendance, timetable, deadlines and GPA in one calm place. Works offline.",
   "welcomeExploreDemo": "Explore demo",
   "welcomeExploreDemoHint": "Fictional data, one tap, nothing to type",
-  "welcomeSeedFailed": "Could not prepare the demo. Please try again.",
-
   "navHome": "Home",
   "navTimetable": "Timetable",
   "navAttendance": "Attendance",
   "navGrades": "Grades",
   "navMore": "More",
-
   "stateLoading": "Loading",
   "stateErrorTitle": "Something went wrong",
   "stateErrorStorage": "Your data could not be read from this device.",
@@ -31,32 +30,437 @@
   "statePendingMessage": "This section is part of the next phase of development.",
   "coursesEmptyTitle": "No courses yet",
   "coursesEmptyMessage": "Courses you add will appear here with their attendance.",
-
   "statusSafe": "Safe",
   "statusWatch": "Watch",
   "statusRisk": "At risk",
   "statusNoData": "No data",
-
   "marginCanMiss": "{count, plural, =0{Can't miss any} =1{Can miss 1 class} other{Can miss {count} classes}}",
-  "@marginCanMiss": {"placeholders": {"count": {"type": "int"}}},
+  "@marginCanMiss": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "marginMustAttend": "{count, plural, =1{Attend the next class} other{Attend the next {count} classes}}",
-  "@marginMustAttend": {"placeholders": {"count": {"type": "int"}}},
+  "@marginMustAttend": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "marginUnrecoverable": "Below the minimum, can't be recovered",
   "marginNoClasses": "No classes marked yet",
   "marginThreshold": "Min {percent}%",
-  "@marginThreshold": {"placeholders": {"percent": {"type": "int"}}},
+  "@marginThreshold": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "marginPercent": "{percent}%",
-  "@marginPercent": {"placeholders": {"percent": {"type": "String"}}},
+  "@marginPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "marginTally": "{attended} of {held} attended",
-  "@marginTally": {"placeholders": {"attended": {"type": "int"}, "held": {"type": "int"}}},
+  "@marginTally": {
+    "placeholders": {
+      "attended": {
+        "type": "int"
+      },
+      "held": {
+        "type": "int"
+      }
+    }
+  },
   "marginSemantics": "{course}. {status}. Attendance {percent} percent, {attended} of {held} classes. {advice}. Minimum is {threshold} percent.",
-  "@marginSemantics": {"placeholders": {"course": {"type": "String"}, "status": {"type": "String"}, "percent": {"type": "String"}, "attended": {"type": "int"}, "held": {"type": "int"}, "advice": {"type": "String"}, "threshold": {"type": "int"}}},
+  "@marginSemantics": {
+    "placeholders": {
+      "course": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "attended": {
+        "type": "int"
+      },
+      "held": {
+        "type": "int"
+      },
+      "advice": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
   "marginSemanticsNoClasses": "{course}. No classes marked yet. Minimum is {threshold} percent.",
-  "@marginSemanticsNoClasses": {"placeholders": {"course": {"type": "String"}, "threshold": {"type": "int"}}},
-
+  "@marginSemanticsNoClasses": {
+    "placeholders": {
+      "course": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
   "homeGreeting": "Hello, {name}",
-  "@homeGreeting": {"placeholders": {"name": {"type": "String"}}},
-  "homeSemester": "{department} · Semester {semester}",
-  "@homeSemester": {"placeholders": {"department": {"type": "String"}, "semester": {"type": "int"}}},
-  "homeAttendanceSection": "Attendance"
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAttendanceSection": "Attendance",
+  "actionCancel": "Cancel",
+  "actionContinue": "Continue",
+  "actionDelete": "Delete",
+  "actionSave": "Save",
+  "actionSeeAll": "See all",
+  "fieldOptional": "Optional",
+  "validationRequired": "Required",
+  "failureValidation": "Please check the highlighted fields.",
+  "failureNotFound": "This item no longer exists.",
+  "welcomeUseOwn": "Use my own data",
+  "welcomeUseOwnHint": "Add your courses and timetable. Stays on this phone.",
+  "timeRange": "{start} – {end}",
+  "@timeRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeToday": "Today, {time}",
+  "@relativeToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeTomorrow": "Tomorrow, {time}",
+  "@relativeTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeYesterday": "Yesterday, {time}",
+  "@relativeYesterday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeWeekday": "{weekday}, {time}",
+  "@relativeWeekday": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSetupTitle": "About you",
+  "profileEditTitle": "Profile",
+  "profileSetupIntro": "A few details to set up your semester. You can change them later.",
+  "profileName": "Name",
+  "profileDepartment": "Department",
+  "profileSession": "Session (intake year)",
+  "profileSessionHint": "e.g. 2023",
+  "profileSessionInvalid": "Enter a year from {first} to {last}",
+  "@profileSessionInvalid": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSemester": "Semester",
+  "profileSaved": "Profile saved",
+  "profilePrivacy": "Everything you enter is stored only on this phone. No account, no password.",
+  "coursesTitle": "Courses",
+  "courseAdd": "Add course",
+  "courseEdit": "Edit course",
+  "coursesEmptyHint": "Add the courses you are taking this semester to track attendance and plan grades.",
+  "courseCode": "Course code",
+  "courseCodeHint": "e.g. CS-303",
+  "courseTitleLabel": "Course title",
+  "courseTheoryCredits": "Theory credit hours",
+  "courseLabCredits": "Lab credit hours",
+  "courseCreditsRequired": "A course needs at least one credit hour.",
+  "courseInstructor": "Instructor",
+  "courseCredits": "{theory}+{lab} credit hours",
+  "@courseCredits": {
+    "placeholders": {
+      "theory": {
+        "type": "int"
+      },
+      "lab": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "courseSummary": "{credits} · {kind} · Semester {semester}",
+  "@courseSummary": {
+    "placeholders": {
+      "credits": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "semester": {
+        "type": "int"
+      }
+    }
+  },
+  "courseKindTheory": "Theory",
+  "courseKindLab": "Lab only",
+  "courseKindTheoryLab": "Theory + lab",
+  "courseDeleteTitle": "Delete {code}?",
+  "@courseDeleteTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "courseDeleteMessage": "Its classes, attendance and marks will be deleted too. This cannot be undone.",
+  "sessionTheory": "Theory",
+  "sessionLab": "Lab",
+  "timetableAddClass": "Add class",
+  "timetableEditClass": "Edit class",
+  "timetableDay": "Day",
+  "timetableWeek": "Week",
+  "timetableNow": "Now",
+  "timetableTodayLabel": "{weekday}, today",
+  "@timetableTodayLabel": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "timetableFreeDay": "No classes on {weekday}",
+  "@timetableFreeDay": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "timetableEmptyTitle": "Your timetable is empty",
+  "timetableEmptyMessage": "Add each weekly class once. Home will then show what is next and where.",
+  "timetableNeedsCourse": "Add a course first, then put its classes on the timetable.",
+  "timetableClash": "Clashes with another class",
+  "timetableClashesWith": "Clashes with {courses}",
+  "@timetableClashesWith": {
+    "placeholders": {
+      "courses": {
+        "type": "String"
+      }
+    }
+  },
+  "timetableClashBanner": "{count, plural, =1{1 class overlaps another class} other{{count} classes overlap other classes}}. Check the ones marked with a warning.",
+  "@timetableClashBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timetableClashTitle": "Time clash",
+  "timetableClashMessage": "This class overlaps:\n{classes}\n\nSave it anyway?",
+  "@timetableClashMessage": {
+    "placeholders": {
+      "classes": {
+        "type": "String"
+      }
+    }
+  },
+  "timetableClashItem": "{code}, {weekday} {time}",
+  "@timetableClashItem": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timetableSaveAnyway": "Save anyway",
+  "timetableCourse": "Course",
+  "timetableKind": "Type",
+  "timetableWeekday": "Day",
+  "timetableStarts": "Starts",
+  "timetableEnds": "Ends",
+  "timetableEndBeforeStart": "Must end after it starts",
+  "timetableRoom": "Room",
+  "timetableRoomHint": "e.g. Room 204",
+  "timetableDeleteTitle": "Delete this class?",
+  "timetableDeleteMessage": "It is removed from every week. Attendance already marked is kept.",
+  "homeSemesterShort": "Semester {semester}",
+  "@homeSemesterShort": {
+    "placeholders": {
+      "semester": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNextClass": "Next class",
+  "homeClassNow": "Happening now",
+  "homeStartsIn": "Starts in {duration}",
+  "@homeStartsIn": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "homeEndsIn": "Ends in {duration}",
+  "@homeEndsIn": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMoreToday": "{count, plural, =1{1 more class today} other{{count} more classes today}}",
+  "@homeMoreToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLastToday": "Last class today",
+  "homeNoMoreToday": "No more classes today",
+  "homeNoRoom": "Room not set",
+  "homeNoCourses": "Add your courses to see your next class here.",
+  "homeNoTimetable": "Add your weekly classes to see what is next.",
+  "homeAttendanceAllSafe": "All courses are above the minimum with room to spare.",
+  "homeAttendanceNothingMarked": "No attendance marked yet.",
+  "homeAttendanceNoCourses": "Add courses to track attendance.",
+  "homeDeadlinesSection": "Due soon",
+  "homeNothingDue": "Nothing due. Enjoy the calm.",
+  "homeCgpa": "CGPA",
+  "homeCgpaCredits": "{credits} credit hours counted",
+  "@homeCgpaCredits": {
+    "placeholders": {
+      "credits": {
+        "type": "int"
+      }
+    }
+  },
+  "homeCgpaGood": "Good standing",
+  "homeCgpaDeficientShort": "Deficient",
+  "homeCgpaDeficient": "Below {threshold}, academically deficient",
+  "@homeCgpaDeficient": {
+    "placeholders": {
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCgpaSemantics": "CGPA {value}, {credits} credit hours. {status}. Estimate, confirm with your department.",
+  "@homeCgpaSemantics": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "credits": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoResults": "No results yet. Past semesters will show your CGPA here.",
+  "deadlineKindAssignment": "Assignment",
+  "deadlineKindQuiz": "Quiz",
+  "deadlineKindExam": "Exam",
+  "deadlineKindProject": "Project",
+  "deadlineKindOther": "Other",
+  "deadlineOverdue": "Overdue, {when}",
+  "@deadlineOverdue": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "priorityLow": "Low",
+  "priorityNormal": "Normal",
+  "priorityHigh": "High",
+  "priorityHighSemantics": "High priority",
+  "moreYourData": "Your data",
+  "moreCoursesHint": "Add, edit or remove this semester's courses",
+  "moreProfileHint": "Name, department, session and semester",
+  "moreDataMode": "Data mode",
+  "moreUseOwnHint": "Switch to your own courses. Demo data stays separate.",
+  "moreExploreDemoHint": "Look around with fictional data. Your own data is not touched.",
+  "moreResetDemoTitle": "Reset demo data",
+  "moreResetDemoHint": "Restore the demo to a fresh state, dated from today",
+  "moreResetDemoMessage": "Changes you made to the demo will be replaced. Your own data is not affected.",
+  "moreResetDemoConfirm": "Reset",
+  "moreDemoReset": "Demo data reset",
+  "moreSwitchedToPersonal": "Now showing your own data",
+  "moreSwitchedToDemo": "Now showing demo data",
+  "moreAboutSection": "About",
+  "aboutTitle": "About Taxila One",
+  "aboutPrivacy": "Your data is stored only on this phone. The app has no account, no server and never asks for your AMSYS password.",
+  "aboutPolicy": "Grade, GPA and attendance rules come from an older UG prospectus. Results are estimates; confirm with your department.",
+  "aboutLicences": "Open-source licences"
 }

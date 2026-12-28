@@ -5,7 +5,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:taxila_one/app/routes.dart';
 import 'package:taxila_one/app/shell/app_shell.dart';
 import 'package:taxila_one/core/settings/settings_providers.dart';
-import 'package:taxila_one/core/widgets/pending_screen.dart';
 import 'package:taxila_one/features/attendance/presentation/attendance_screen.dart';
 import 'package:taxila_one/features/attendance/presentation/course_attendance_screen.dart';
 import 'package:taxila_one/features/courses/presentation/course_form_screen.dart';
@@ -14,10 +13,12 @@ import 'package:taxila_one/features/home/presentation/home_screen.dart';
 import 'package:taxila_one/features/more/presentation/about_screen.dart';
 import 'package:taxila_one/features/more/presentation/more_screen.dart';
 import 'package:taxila_one/features/onboarding/presentation/welcome_screen.dart';
+import 'package:taxila_one/features/planner/presentation/course_plan_screen.dart';
 import 'package:taxila_one/features/profile/presentation/profile_form_screen.dart';
+import 'package:taxila_one/features/results/presentation/grades_screen.dart';
+import 'package:taxila_one/features/results/presentation/result_form_screen.dart';
 import 'package:taxila_one/features/timetable/presentation/slot_form_screen.dart';
 import 'package:taxila_one/features/timetable/presentation/timetable_screen.dart';
-import 'package:taxila_one/l10n/l10n.dart';
 
 export 'package:taxila_one/app/routes.dart';
 
@@ -126,8 +127,32 @@ GoRouter router(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.grades,
-                builder: (context, state) =>
-                    PendingScreen(title: context.l10n.navGrades),
+                builder: (context, state) => const GradesScreen(),
+                routes: [
+                  _page(
+                    'course/:id',
+                    (state) => CoursePlanScreen(
+                      courseId:
+                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+                    ),
+                  ),
+                  // Before 'results/:id', so "new" is not read as an id.
+                  _page(
+                    'results/new',
+                    (state) => ResultFormScreen(
+                      initialSemester: int.tryParse(
+                        state.uri.queryParameters['semester'] ?? '',
+                      ),
+                    ),
+                  ),
+                  _page(
+                    'results/:id',
+                    (state) => ResultFormScreen(
+                      resultId:
+                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

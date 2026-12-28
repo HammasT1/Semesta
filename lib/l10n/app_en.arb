@@ -26,10 +26,7 @@
   "stateRetry": "Try again",
   "stateOfflineTitle": "You are offline",
   "stateOfflineMessage": "Everything here is stored on your phone and still works.",
-  "statePendingTitle": "Arriving in the next build",
-  "statePendingMessage": "This section is part of the next phase of development.",
   "coursesEmptyTitle": "No courses yet",
-  "coursesEmptyMessage": "Courses you add will appear here with their attendance.",
   "statusSafe": "Safe",
   "statusWatch": "Watch",
   "statusRisk": "At risk",
@@ -658,5 +655,322 @@
         "type": "String"
       }
     }
-  }
+  },
+  "gradesTabResults": "Results",
+  "gradesTabPlanner": "Planner",
+  "resultsEmptyTitle": "No results yet",
+  "resultsEmptyHint": "Add grades from finished semesters to see your SGPA and CGPA.",
+  "resultsAdd": "Add result",
+  "resultsEdit": "Edit result",
+  "resultsSemesters": "Semesters",
+  "resultsTrendTitle": "SGPA and CGPA",
+  "resultsTrendSemester": "Semester",
+  "resultsTrendSemantics": "Semester {semester}: SGPA {sgpa}, CGPA {cgpa}",
+  "@resultsTrendSemantics": {
+    "placeholders": {
+      "semester": {
+        "type": "int"
+      },
+      "sgpa": {
+        "type": "String"
+      },
+      "cgpa": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsTrendOnePoint": "The trend appears after a second semester.",
+  "resultsSemester": "Semester {semester}",
+  "@resultsSemester": {
+    "placeholders": {
+      "semester": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsSemesterSummary": "SGPA {sgpa} · {credits, plural, =1{1 credit hour} other{{credits} credit hours}}",
+  "@resultsSemesterSummary": {
+    "placeholders": {
+      "sgpa": {
+        "type": "String"
+      },
+      "credits": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsCredits": "{credits, plural, =1{1 credit hour} other{{credits} credit hours}}",
+  "@resultsCredits": {
+    "placeholders": {
+      "credits": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsReplaced": "Replaced by a later attempt",
+  "resultsNotCounted": "Grade not in the scale, not counted",
+  "resultsUnrecognized": "{count, plural, =1{1 result has} other{{count} results have}} a grade that is not in the grade scale and {count, plural, =1{is} other{are}} left out of your GPA.",
+  "@resultsUnrecognized": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resultsGradeSemantics": "{code} {title}, {credits}, grade {grade}",
+  "@resultsGradeSemantics": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "credits": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "resultFieldGrade": "Grade",
+  "resultFieldCredits": "Credit hours",
+  "resultDeleteTitle": "Delete {code}?",
+  "@resultDeleteTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "resultDeleteMessage": "It will no longer count toward your SGPA and CGPA.",
+  "plannerForecastTitle": "This semester",
+  "plannerPredictedSgpa": "Predicted SGPA",
+  "plannerPredictedCgpa": "Predicted CGPA",
+  "plannerForecastBasis": "From the expected grades below, {credits, plural, =1{1 credit hour} other{{credits} credit hours}}.",
+  "@plannerForecastBasis": {
+    "placeholders": {
+      "credits": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerForecastNone": "Add marks or pick an expected grade for a course to see a forecast.",
+  "plannerLeftOut": "{count, plural, =1{1 course has} other{{count} courses have}} no marks or expected grade yet and {count, plural, =1{is} other{are}} left out.",
+  "@plannerLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerForecastSemantics": "Predicted SGPA {sgpa}, predicted CGPA {cgpa}.",
+  "@plannerForecastSemantics": {
+    "placeholders": {
+      "sgpa": {
+        "type": "String"
+      },
+      "cgpa": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerTargetTitle": "Target CGPA",
+  "plannerTargetField": "Target CGPA",
+  "plannerTargetInvalid": "Enter a CGPA from 0 to {max}",
+  "@plannerTargetInvalid": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerTargetSet": "Set target",
+  "plannerTargetClear": "Clear target",
+  "plannerTargetNeeds": "Aim for an SGPA of {sgpa} this semester, about {grade} in every course.",
+  "@plannerTargetNeeds": {
+    "placeholders": {
+      "sgpa": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerTargetImpossible": "Not reachable this semester. Even top grades in every course give {best}.",
+  "@plannerTargetImpossible": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerTargetSecured": "You stay at or above {target} even with the lowest grades.",
+  "@plannerTargetSecured": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerTargetNoCourses": "Add this semester's courses to plan a target.",
+  "plannerTargetReachable": "Reachable",
+  "plannerTargetOutOfReach": "Out of reach",
+  "plannerTargetAlreadyMet": "Already met",
+  "plannerCourses": "Courses",
+  "plannerNoCoursesHint": "Add your courses to plan your grades.",
+  "plannerHeadingFor": "Heading for {grade} · {percent}%",
+  "@plannerHeadingFor": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerFinalGrade": "Final grade {grade} · {percent}%",
+  "@plannerFinalGrade": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerNoMarks": "No marks yet",
+  "plannerExpected": "Expected",
+  "plannerExpectedSemantics": "Expected grade {grade}",
+  "@plannerExpectedSemantics": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerNoExpected": "None",
+  "componentQuiz": "Quizzes",
+  "componentAssignment": "Assignments",
+  "componentMid": "Mid term",
+  "componentLab": "Lab",
+  "componentFinal": "Final exam",
+  "planSoFar": "Marks so far",
+  "planComponentWeight": "{weight}% of total",
+  "@planComponentWeight": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "planComponentMarked": "{obtained} of {total} · {percent}%",
+  "@planComponentMarked": {
+    "placeholders": {
+      "obtained": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "planComponentUnmarked": "Not marked yet",
+  "planAssumed": "Some coursework isn't marked yet. It's assumed to go like your marks so far.",
+  "planIgnored": "{count, plural, =1{1 item is} other{{count} items are}} in a part this kind of course doesn't weigh, so left out.",
+  "@planIgnored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planFinalTitle": "Final exam needed",
+  "planFinalHint": "The score you need in the final for each grade, with everything else as it stands.",
+  "planNeedPercent": "{percent}% in the final",
+  "@planNeedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "planSecured": "Secured",
+  "planImpossible": "Not possible",
+  "planNeedSemantics": "Grade {grade}: {need}",
+  "@planNeedSemantics": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "planSettled": "Course total {percent}%, grade {grade}",
+  "@planSettled": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "planNoMarks": "Add marks to see what the final needs.",
+  "planNoFinal": "This course has no final exam. Its grade comes from lab marks.",
+  "planExpectedTitle": "Expected grade",
+  "planExpectedHint": "Used for the predicted SGPA and CGPA.",
+  "planExpectedFromMarks": "From your marks: {grade}",
+  "@planExpectedFromMarks": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "planUseMarks": "Use my marks",
+  "planMarksTitle": "Marks",
+  "planAddMark": "Add marks",
+  "planMarksEmpty": "No marks added for this course yet.",
+  "markScore": "{obtained} / {total}",
+  "@markScore": {
+    "placeholders": {
+      "obtained": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "markNotMarked": "Not marked",
+  "markEdit": "Edit marks",
+  "markFieldComponent": "Part",
+  "markFieldTitle": "Title",
+  "markFieldTitleHint": "e.g. Quiz 2",
+  "markFieldTotal": "Out of",
+  "markFieldObtained": "Obtained",
+  "markFieldObtainedHint": "Leave empty if not marked yet",
+  "markInvalidNumber": "Enter a number",
+  "markTotalPositive": "Must be more than 0",
+  "markObtainedRange": "From 0 to {total}",
+  "@markObtainedRange": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "markDeleted": "Marks deleted",
+  "gpaSgpa": "SGPA"
 }

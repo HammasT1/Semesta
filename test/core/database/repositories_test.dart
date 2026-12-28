@@ -8,11 +8,16 @@ import 'package:taxila_one/features/courses/data/drift_course_repository.dart';
 import 'package:taxila_one/features/courses/domain/course.dart';
 import 'package:taxila_one/features/deadlines/data/drift_deadline_repository.dart';
 import 'package:taxila_one/features/deadlines/domain/deadline.dart';
+import 'package:taxila_one/features/planner/data/drift_assessment_repository.dart';
+import 'package:taxila_one/features/planner/data/drift_planner_prefs_repository.dart';
+import 'package:taxila_one/features/planner/domain/assessment.dart';
+import 'package:taxila_one/features/planner/domain/planner_prefs.dart';
 import 'package:taxila_one/features/policy/data/drift_policy_repository.dart';
 import 'package:taxila_one/features/policy/domain/academic_policy.dart';
 import 'package:taxila_one/features/profile/data/drift_profile_repository.dart';
 import 'package:taxila_one/features/profile/domain/profile.dart';
 import 'package:taxila_one/features/results/data/drift_results_repository.dart';
+import 'package:taxila_one/features/results/domain/semester_result.dart';
 import 'package:taxila_one/features/timetable/data/drift_timetable_repository.dart';
 import 'package:taxila_one/features/timetable/domain/timetable_slot.dart';
 
@@ -345,5 +350,88 @@ void main() {
     }
     final results = await DriftResultsRepository(db).watchAll().first;
     expect(results.map((r) => r.courseCode), ['A', 'Z', 'B']);
+  });
+
+  group('AssessmentRepository', () {
+    test('saves, validates, updates and deletes', () async {
+      final courseId = await DriftCourseRepository(db).add(draft);
+      final repo = DriftAssessmentRepository(db);
+      final quiz = Assessment(
+        id: 0,
+        courseId: courseId,
+        component: AssessmentComponent.quiz,
+        title: ' Quiz 1 ',
+        total: 10,
+      );
+      final id = await repo.save(quiz);
+      expect((await repo.watchAll().first).single.title, 'Quiz 1');
+
+      await repo.save(quiz.copyWith(id: id, obtained: 7.5));
+      expect((await repo.watchAll().first).single.obtained, 7.5);
+
+      for (final bad in [
+        quiz.copyWith(title: '  '),
+        quiz.copyWith(total: 0),
+        quiz.copyWith(obtained: 11),
+        quiz.copyWith(obtained: -1),
+      ]) {
+        expect(() => repo.save(bad), throwsA(isA<ValidationFailure>()));
+      }
+      await expectLater(
+        repo.save(quiz.copyWith(id: 999)),
+        throwsA(isA<NotFoundFailure>()),
+      );
+
+      await repo.delete(id);
+      expect(await repo.watchAll().first, isEmpty);
+    });
+  });
+
+  group('ResultsRepository writes', () {
+    test('saves, normalizes, validates and deletes', () async {
+      final repo = DriftResultsRepository(db);
+      const r = SemesterResult(
+        id: 0,
+        semester: 2,
+        courseCode: ' MA-102 ',
+        courseTitle: 'Linear Algebra',
+        creditHours: 3,
+        grade: ' b+ ',
+      );
+      final id = await repo.save(r);
+      final saved = (await repo.watchAll().first).single;
+      expect(saved.courseCode, 'MA-102');
+      expect(saved.grade, 'B+');
+
+      await repo.save(r.copyWith(id: id, grade: 'A'));
+      expect((await repo.watchAll().first).single.grade, 'A');
+
+      for (final bad in [
+        r.copyWith(semester: 0),
+        r.copyWith(creditHours: 13),
+        r.copyWith(courseCode: ' '),
+        r.copyWith(courseTitle: ''),
+        r.copyWith(grade: 'ABCD'),
+      ]) {
+        expect(() => repo.save(bad), throwsA(isA<ValidationFailure>()));
+      }
+      await repo.delete(id);
+      expect(await repo.watchAll().first, isEmpty);
+    });
+  });
+
+  test('PlannerPrefsRepository sets and clears choices', () async {
+    final repo = DriftPlannerPrefsRepository(db);
+    expect(await repo.watch().first, const PlannerPrefs());
+    await repo.setExpectedGrade(3, 'B+');
+    await repo.setExpectedGrade(4, 'A');
+    await repo.setTargetCgpa(3.25);
+    await repo.setExpectedGrade(4, null);
+    expect(
+      await repo.watch().first,
+      const PlannerPrefs(expectedGrades: {3: 'B+'}, targetCgpa: 3.25),
+    );
+    await repo.setTargetCgpa(null);
+    expect((await repo.watch().first).targetCgpa, isNull);
   });
 }

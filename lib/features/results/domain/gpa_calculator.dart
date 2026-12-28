@@ -88,15 +88,17 @@ abstract final class GpaCalculator {
     );
   }
 
+  /// A course code for matching: no spaces or punctuation, upper case.
+  static String normalizeCode(String code) =>
+      code.replaceAll(RegExp('[^A-Za-z0-9]'), '').toUpperCase();
+
   /// The latest attempt per course code. Codes match ignoring case,
   /// spaces and punctuation, so "MA-102" and "ma 102" are one course. Ties
   /// within one semester keep the later-entered result.
   static List<SemesterResult> latestAttempts(Iterable<SemesterResult> results) {
     final latest = <String, SemesterResult>{};
     for (final r in results) {
-      final key = r.courseCode
-          .replaceAll(RegExp('[^A-Za-z0-9]'), '')
-          .toUpperCase();
+      final key = normalizeCode(r.courseCode);
       final current = latest[key];
       if (current == null ||
           r.semester > current.semester ||

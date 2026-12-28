@@ -15,6 +15,11 @@ abstract final class Routes {
   static String attendanceCourse(int courseId) =>
       '/attendance/course/$courseId';
   static const grades = '/grades';
+  static String gradesCourse(int courseId) => '/grades/course/$courseId';
+  static String resultNew({int? semester}) => semester == null
+      ? '/grades/results/new'
+      : '/grades/results/new?semester=$semester';
+  static String resultEdit(int id) => '/grades/results/$id';
 
   static const more = '/more';
   static const courses = '/more/courses';

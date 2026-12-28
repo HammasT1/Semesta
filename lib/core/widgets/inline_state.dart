@@ -27,14 +27,24 @@ class InlineState extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Spacing.md),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ExcludeSemantics(
             child: Icon(icon, color: context.colors.onSurfaceVariant),
           ),
           const SizedBox(width: Spacing.md),
-          Expanded(child: Text(message, style: context.text.bodyMedium)),
-          if (actionLabel != null && onAction != null)
-            TextButton(onPressed: onAction, child: Text(actionLabel)),
+          // The action sits under the message so a long label at large text
+          // sizes cannot squeeze the message off-screen.
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(message, style: context.text.bodyMedium),
+                if (actionLabel != null && onAction != null)
+                  TextButton(onPressed: onAction, child: Text(actionLabel)),
+              ],
+            ),
+          ),
         ],
       ),
     );

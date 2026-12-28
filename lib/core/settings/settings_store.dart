@@ -13,7 +13,14 @@ class SharedPrefsSettingsStore implements SettingsStore {
 
   static const _modeKey = 'data_mode';
   static const _themeKey = 'theme';
-  static const Set<String> allowedKeys = {_modeKey, _themeKey};
+  static const _classRemindersKey = 'class_reminders';
+  static const _classLeadKey = 'class_reminder_lead_minutes';
+  static const Set<String> allowedKeys = {
+    _modeKey,
+    _themeKey,
+    _classRemindersKey,
+    _classLeadKey,
+  };
 
   final SharedPreferencesWithCache _prefs;
 
@@ -32,7 +39,15 @@ class SharedPrefsSettingsStore implements SettingsStore {
     theme:
         _byName(ThemePreference.values, _prefs.getString(_themeKey)) ??
         ThemePreference.system,
+    classReminders: _prefs.getBool(_classRemindersKey) ?? false,
+    classReminderLeadMinutes: _lead(_prefs.getInt(_classLeadKey)),
   );
+
+  /// Unknown or missing values fall back to the default lead time.
+  static int _lead(int? stored) =>
+      AppSettings.reminderLeadOptions.contains(stored)
+      ? stored!
+      : const AppSettings().classReminderLeadMinutes;
 
   @override
   Future<void> write(AppSettings settings) async {
@@ -43,6 +58,8 @@ class SharedPrefsSettingsStore implements SettingsStore {
       await _prefs.setString(_modeKey, mode.name);
     }
     await _prefs.setString(_themeKey, settings.theme.name);
+    await _prefs.setBool(_classRemindersKey, settings.classReminders);
+    await _prefs.setInt(_classLeadKey, settings.classReminderLeadMinutes);
   }
 
   static T? _byName<T extends Enum>(List<T> values, String? name) {

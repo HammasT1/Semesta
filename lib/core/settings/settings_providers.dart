@@ -21,6 +21,16 @@ class AppSettingsController extends _$AppSettingsController {
   Future<void> setTheme(ThemePreference theme) =>
       _save(state.copyWith(theme: theme));
 
+  Future<void> setClassReminders({required bool enabled}) =>
+      _save(state.copyWith(classReminders: enabled));
+
+  Future<void> setClassReminderLead(int minutes) {
+    if (!AppSettings.reminderLeadOptions.contains(minutes)) {
+      throw ArgumentError.value(minutes, 'minutes', 'not a lead option');
+    }
+    return _save(state.copyWith(classReminderLeadMinutes: minutes));
+  }
+
   Future<void> _save(AppSettings next) async {
     await ref.read(settingsStoreProvider).write(next);
     state = next;

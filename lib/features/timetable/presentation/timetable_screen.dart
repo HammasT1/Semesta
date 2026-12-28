@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:taxila_one/app/routes.dart';
 import 'package:taxila_one/core/clock.dart';
+import 'package:taxila_one/core/settings/settings_providers.dart';
 import 'package:taxila_one/core/theme/app_theme.dart';
 import 'package:taxila_one/core/theme/tokens.dart';
 import 'package:taxila_one/core/time/formatters.dart';
@@ -13,6 +14,7 @@ import 'package:taxila_one/features/courses/domain/course.dart';
 import 'package:taxila_one/features/timetable/domain/schedule.dart';
 import 'package:taxila_one/features/timetable/domain/timetable_slot.dart';
 import 'package:taxila_one/features/timetable/presentation/timetable_providers.dart';
+import 'package:taxila_one/features/timetable/presentation/widgets/class_reminder_sheet.dart';
 import 'package:taxila_one/features/timetable/presentation/widgets/slot_card.dart';
 import 'package:taxila_one/features/timetable/presentation/widgets/week_grid.dart';
 import 'package:taxila_one/l10n/l10n.dart';
@@ -40,11 +42,24 @@ class _TimetableScreenState extends ConsumerState<TimetableScreen> {
         ref.watch(minuteTickerProvider).value ?? ref.read(clockProvider)();
     final hasCourses = data.value?.courses.isNotEmpty ?? false;
     final hasSlots = data.value?.slots.isNotEmpty ?? false;
+    final remindersOn = ref.watch(
+      appSettingsControllerProvider.select((s) => s.classReminders),
+    );
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.navTimetable),
         actions: [
+          if (hasSlots)
+            IconButton(
+              tooltip: l10n.reminderSheetTitle,
+              icon: Icon(
+                remindersOn
+                    ? Icons.notifications_active_outlined
+                    : Icons.notifications_none,
+              ),
+              onPressed: () => showClassReminderSheet(context),
+            ),
           if (hasCourses)
             IconButton(
               tooltip: l10n.timetableAddClass,

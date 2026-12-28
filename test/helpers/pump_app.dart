@@ -9,6 +9,7 @@ import 'package:taxila_one/core/clock.dart';
 import 'package:taxila_one/core/database/app_database.dart';
 import 'package:taxila_one/core/database/database_providers.dart';
 import 'package:taxila_one/core/demo/demo_seeder.dart';
+import 'package:taxila_one/core/notifications/notification_providers.dart';
 import 'package:taxila_one/core/settings/app_settings.dart';
 import 'package:taxila_one/core/settings/settings_providers.dart';
 import 'package:taxila_one/core/settings/settings_store.dart';
@@ -16,6 +17,7 @@ import 'package:taxila_one/core/theme/app_theme.dart';
 import 'package:taxila_one/core/time/ticker.dart';
 import 'package:taxila_one/l10n/l10n.dart';
 
+import 'fake_notifications.dart';
 import 'test_database.dart';
 
 /// Fixed "now" for widget tests: a Wednesday morning.
@@ -65,6 +67,7 @@ class TestApp {
   }) : settingsStore = InMemorySettingsStore(settings);
 
   final InMemorySettingsStore settingsStore;
+  final FakeNotificationGateway notifications = FakeNotificationGateway();
   final List<Override> overrides;
   final Map<DataMode, AppDatabase> databases = {
     for (final mode in DataMode.values) mode: memoryDatabase(),
@@ -78,6 +81,7 @@ class TestApp {
           clockProvider.overrideWithValue(() => testNow),
           minuteTickerProvider.overrideWith((ref) => Stream.value(testNow)),
           databaseProvider.overrideWith((ref, mode) => databases[mode]!),
+          notificationGatewayProvider.overrideWithValue(notifications),
           ...overrides,
         ],
         child: const TaxilaOneApp(),

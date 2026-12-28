@@ -6,6 +6,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:taxila_one/app/app.dart';
+import 'package:taxila_one/app/app_config.dart';
+import 'package:taxila_one/app/router.dart';
+import 'package:taxila_one/core/notifications/local_notification_gateway.dart';
+import 'package:taxila_one/core/notifications/notification_providers.dart';
 import 'package:taxila_one/core/settings/settings_providers.dart';
 import 'package:taxila_one/core/settings/settings_store.dart';
 
@@ -44,9 +48,29 @@ Future<void> bootstrap() async {
 
   final settings = await SharedPrefsSettingsStore.open();
 
+  // The container is created after the gateway, but a tapped notification
+  // can only arrive once the app is running, by which time it exists.
+  late final ProviderContainer container;
+  final notifications = await LocalNotificationGateway.create(
+    onTap: (route) => container.read(routerProvider).go(route),
+  );
+  final deviceZone = notifications.deviceTimeZone;
+
+  container = ProviderContainer(
+    overrides: [
+      settingsStoreProvider.overrideWithValue(settings),
+      notificationGatewayProvider.overrideWithValue(notifications),
+      foreignDeviceTimeZoneProvider.overrideWithValue(
+        deviceZone == null || deviceZone == AppConfig.timeZone
+            ? null
+            : deviceZone,
+      ),
+    ],
+  );
+
   runApp(
-    ProviderScope(
-      overrides: [settingsStoreProvider.overrideWithValue(settings)],
+    UncontrolledProviderScope(
+      container: container,
       child: const TaxilaOneApp(),
     ),
   );

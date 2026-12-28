@@ -22,9 +22,17 @@ abstract class AppSettings with _$AppSettings {
     /// `null` until onboarding is finished.
     DataMode? dataMode,
     @Default(ThemePreference.system) ThemePreference theme,
+
+    /// Off until the student turns it on (and grants permission).
+    @Default(false) bool classReminders,
+
+    /// Minutes before each class to remind; one of [reminderLeadOptions].
+    @Default(10) int classReminderLeadMinutes,
   }) = _AppSettings;
 
   const AppSettings._();
+
+  static const List<int> reminderLeadOptions = [5, 10, 15, 30];
 
   bool get isOnboarded => dataMode != null;
 }

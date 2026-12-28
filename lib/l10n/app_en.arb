@@ -462,5 +462,78 @@
   "aboutTitle": "About Taxila One",
   "aboutPrivacy": "Your data is stored only on this phone. The app has no account, no server and never asks for your AMSYS password.",
   "aboutPolicy": "Grade, GPA and attendance rules come from an older UG prospectus. Results are estimates; confirm with your department.",
-  "aboutLicences": "Open-source licences"
+  "aboutLicences": "Open-source licences",
+  "reminderSheetTitle": "Class reminders",
+  "reminderToggle": "Remind me before each class",
+  "reminderToggleHint": "A notification with the course and room, every week.",
+  "reminderLead": "How early",
+  "reminderScheduled": "{count, plural, =1{1 weekly reminder set} other{{count} weekly reminders set}}",
+  "@reminderScheduled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderNoClasses": "No classes to remind you about yet.",
+  "reminderBlocked": "Notifications are blocked for Taxila One. Allow them in your phone's settings, then try again.",
+  "reminderInexact": "Your phone may deliver reminders a few minutes late.",
+  "reminderAllowExact": "Allow exact timing",
+  "reminderTimeZone": "Reminders follow Pakistan time ({zone}).",
+  "@reminderTimeZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderForeignTimeZone": "Your phone is set to {device}. Reminders still follow Pakistan time ({zone}), like your timetable.",
+  "@reminderForeignTimeZone": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderChannelClasses": "Class reminders",
+  "reminderChannelClassesDescription": "A reminder before each class in your timetable",
+  "reminderClassTitle": "{code} in {minutes} min",
+  "@reminderClassTitle": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderClassBody": "{title} at {time}, {room}",
+  "@reminderClassBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderClassBodyNoRoom": "{title} at {time}",
+  "@reminderClassBodyNoRoom": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

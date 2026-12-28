@@ -6,6 +6,8 @@ import 'package:taxila_one/app/routes.dart';
 import 'package:taxila_one/app/shell/app_shell.dart';
 import 'package:taxila_one/core/settings/settings_providers.dart';
 import 'package:taxila_one/core/widgets/pending_screen.dart';
+import 'package:taxila_one/features/attendance/presentation/attendance_screen.dart';
+import 'package:taxila_one/features/attendance/presentation/course_attendance_screen.dart';
 import 'package:taxila_one/features/courses/presentation/course_form_screen.dart';
 import 'package:taxila_one/features/courses/presentation/course_list_screen.dart';
 import 'package:taxila_one/features/home/presentation/home_screen.dart';
@@ -107,8 +109,16 @@ GoRouter router(Ref ref) {
             routes: [
               GoRoute(
                 path: Routes.attendance,
-                builder: (context, state) =>
-                    PendingScreen(title: context.l10n.navAttendance),
+                builder: (context, state) => const AttendanceScreen(),
+                routes: [
+                  _page(
+                    'course/:id',
+                    (state) => CourseAttendanceScreen(
+                      courseId:
+                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

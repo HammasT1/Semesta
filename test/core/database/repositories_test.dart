@@ -141,6 +141,58 @@ void main() {
       );
     });
 
+    test('a timetable slot holds one record per day', () async {
+      final courseId = await DriftCourseRepository(db).add(draft);
+      final slotId = await DriftTimetableRepository(db).save(
+        TimetableSlot(
+          id: 0,
+          courseId: courseId,
+          weekday: DateTime.friday,
+          startMinute: 9 * 60,
+          endMinute: 10 * 60,
+          room: 'R1',
+          kind: SessionKind.theory,
+        ),
+      );
+      final repo = DriftAttendanceRepository(db);
+      final friday = DateTime(2026, 10, 2, 9);
+      final first = await repo.mark(
+        courseId: courseId,
+        date: friday,
+        status: AttendanceStatus.absent,
+        slotId: slotId,
+      );
+      final second = await repo.mark(
+        courseId: courseId,
+        date: friday.add(const Duration(hours: 3)),
+        status: AttendanceStatus.present,
+        slotId: slotId,
+      );
+      expect(second, first, reason: 'same slot and day: changed, not added');
+      final onDay = await repo.watchOnDate(friday).first;
+      expect(onDay.single.status, AttendanceStatus.present);
+
+      // Another day, or no slot (an extra class), adds a record.
+      await repo.mark(
+        courseId: courseId,
+        date: friday.add(const Duration(days: 7)),
+        status: AttendanceStatus.present,
+        slotId: slotId,
+      );
+      await repo.mark(
+        courseId: courseId,
+        date: friday,
+        status: AttendanceStatus.present,
+      );
+      await repo.mark(
+        courseId: courseId,
+        date: friday,
+        status: AttendanceStatus.present,
+      );
+      expect(await repo.watchOnDate(friday).first, hasLength(3));
+      expect(await repo.watchForCourse(courseId).first, hasLength(4));
+    });
+
     test('marking for an unknown course fails (foreign keys on)', () async {
       await expectLater(
         DriftAttendanceRepository(db).mark(

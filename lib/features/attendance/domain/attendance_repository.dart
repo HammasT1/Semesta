@@ -7,7 +7,15 @@ abstract interface class AttendanceRepository {
   /// Records for one course, newest first.
   Stream<List<AttendanceRecord>> watchForCourse(int courseId);
 
-  /// Records a class and returns the new record's id.
+  /// Records of every course on [date]'s calendar day.
+  Stream<List<AttendanceRecord>> watchOnDate(DateTime date);
+
+  /// Records a class and returns the record's id.
+  ///
+  /// A timetable slot holds one class a day, so marking a [slotId] that
+  /// already has a record on [date] changes that record instead of adding
+  /// a second one. Without a slot (extra or make-up classes) every call
+  /// adds a record.
   Future<int> mark({
     required int courseId,
     required DateTime date,

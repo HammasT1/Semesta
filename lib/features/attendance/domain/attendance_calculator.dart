@@ -114,6 +114,26 @@ abstract final class AttendanceCalculator {
     );
   }
 
+  /// The outlook after [attend] more classes attended and [miss] more
+  /// missed, for the what-if simulator. Order does not matter for the
+  /// resulting percentage, so only the counts are needed.
+  static AttendanceOutlook whatIf(
+    AttendanceTally tally, {
+    required int attend,
+    required int miss,
+    required int thresholdPercent,
+    required int watchBuffer,
+  }) {
+    if (attend < 0 || miss < 0) {
+      throw ArgumentError('Negative what-if: attend=$attend, miss=$miss');
+    }
+    return outlook(
+      tally.plus(present: attend, absent: miss),
+      thresholdPercent: thresholdPercent,
+      watchBuffer: watchBuffer,
+    );
+  }
+
   static void _check(int attended, int held, int thresholdPercent) {
     if (attended < 0 || held < 0 || attended > held) {
       throw ArgumentError('Invalid tally: attended=$attended, held=$held');

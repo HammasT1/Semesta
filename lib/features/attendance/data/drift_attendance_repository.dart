@@ -56,6 +56,14 @@ class DriftAttendanceRepository implements AttendanceRepository {
           .map((rows) => rows.map(toEntity).toList());
 
   @override
+  Stream<List<AttendanceRecord>> watchOnDate(DateTime date) =>
+      (_db.select(_db.attendanceRecords)
+            ..where((r) => r.date.equals(_day(date)))
+            ..orderBy([(r) => OrderingTerm.asc(r.id)]))
+          .watch()
+          .map((rows) => rows.map(toEntity).toList());
+
+  @override
   Future<int> mark({
     required int courseId,
     required DateTime date,
@@ -63,17 +71,35 @@ class DriftAttendanceRepository implements AttendanceRepository {
     int? slotId,
   }) => guardStorage(
     'mark attendance',
-    () => _db
-        .into(_db.attendanceRecords)
-        .insert(
-          AttendanceRecordsCompanion.insert(
-            courseId: courseId,
-            date: DateTime(date.year, date.month, date.day),
-            status: status,
-            slotId: Value(slotId),
-          ),
-        ),
+    () => _db.transaction(() async {
+      final day = _day(date);
+      if (slotId != null) {
+        final existing =
+            await (_db.select(_db.attendanceRecords)
+                  ..where((r) => r.slotId.equals(slotId) & r.date.equals(day))
+                  ..limit(1))
+                .getSingleOrNull();
+        if (existing != null) {
+          await (_db.update(_db.attendanceRecords)
+                ..where((r) => r.id.equals(existing.id)))
+              .write(AttendanceRecordsCompanion(status: Value(status)));
+          return existing.id;
+        }
+      }
+      return await _db
+          .into(_db.attendanceRecords)
+          .insert(
+            AttendanceRecordsCompanion.insert(
+              courseId: courseId,
+              date: day,
+              status: status,
+              slotId: Value(slotId),
+            ),
+          );
+    }),
   );
+
+  static DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
   @override
   Future<void> changeStatus(int recordId, AttendanceStatus status) =>

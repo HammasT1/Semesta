@@ -12,6 +12,8 @@ abstract final class Routes {
   static String slotEdit(int id) => '/timetable/slot/$id';
 
   static const attendance = '/attendance';
+  static String attendanceCourse(int courseId) =>
+      '/attendance/course/$courseId';
   static const grades = '/grades';
 
   static const more = '/more';

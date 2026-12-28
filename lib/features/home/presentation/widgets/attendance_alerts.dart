@@ -66,7 +66,8 @@ class AttendanceAlerts extends ConsumerWidget {
               children: [
                 for (final item in alerts)
                   InkWell(
-                    onTap: () => context.go(Routes.attendance),
+                    onTap: () =>
+                        context.push(Routes.attendanceCourse(item.course.id)),
                     borderRadius: Radii.mdAll,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: Spacing.sm),

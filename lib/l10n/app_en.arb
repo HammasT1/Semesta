@@ -535,5 +535,128 @@
         "type": "String"
       }
     }
+  },
+  "statusPresent": "Present",
+  "statusAbsent": "Absent",
+  "statusCancelled": "Cancelled",
+  "attendanceToday": "Today",
+  "attendanceTodayHint": "Tap how each class went. Cancelled classes don't count.",
+  "attendanceNoClassesToday": "No classes on your timetable today.",
+  "attendanceNoTimetable": "Add your weekly classes to mark attendance in one tap.",
+  "attendanceAddClasses": "Add classes",
+  "attendanceCourses": "Courses",
+  "attendanceNoCoursesTitle": "No courses yet",
+  "attendanceNoCoursesHint": "Add your courses to start tracking attendance.",
+  "attendanceTallyDetail": "{attended} of {held} attended · {cancelled} cancelled",
+  "@attendanceTallyDetail": {
+    "placeholders": {
+      "attended": {
+        "type": "int"
+      },
+      "held": {
+        "type": "int"
+      },
+      "cancelled": {
+        "type": "int"
+      }
+    }
+  },
+  "attendanceMarkClass": "Mark a class",
+  "attendanceMarkClassHint": "For extra or make-up classes, or a day you missed marking.",
+  "attendanceDate": "Date: {date}",
+  "@attendanceDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceDateToday": "Today",
+  "attendanceAdded": "Marked {status} on {date}",
+  "@attendanceAdded": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "whatIfTitle": "What if",
+  "whatIfHint": "Try out your next classes to see where you would stand.",
+  "whatIfAttend": "Attend next",
+  "whatIfMiss": "Miss next",
+  "whatIfCount": "{count, plural, =1{1 class} other{{count} classes}}",
+  "@whatIfCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatIfIncrease": "One more to {label}",
+  "@whatIfIncrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "whatIfDecrease": "One fewer to {label}",
+  "@whatIfDecrease": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "whatIfNone": "Add classes to attend or miss to see the result.",
+  "whatIfResult": "After attending {attend} and missing {miss}: {percent}%",
+  "@whatIfResult": {
+    "placeholders": {
+      "attend": {
+        "type": "int"
+      },
+      "miss": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "whatIfReset": "Reset",
+  "historyTitle": "History",
+  "historyEmpty": "No classes marked for this course yet.",
+  "historyChangeTitle": "Class on {date}",
+  "@historyChangeTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDelete": "Delete record",
+  "historyDeleted": "Record deleted",
+  "historyRecordSemantics": "{date}, {status}",
+  "@historyRecordSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "actionUndo": "Undo",
+  "attendanceOpenCourse": "Open {course} attendance",
+  "@attendanceOpenCourse": {
+    "placeholders": {
+      "course": {
+        "type": "String"
+      }
+    }
   }
 }

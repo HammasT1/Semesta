@@ -1,5 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:taxila_one/core/theme/status_colors.dart';
+import 'package:taxila_one/features/attendance/domain/attendance.dart';
 import 'package:taxila_one/features/attendance/domain/attendance_calculator.dart';
 import 'package:taxila_one/l10n/l10n.dart';
 
@@ -33,4 +34,25 @@ extension AttendanceOutlookUi on AttendanceOutlook {
     if (p == null) return '–';
     return p == p.roundToDouble() ? p.toStringAsFixed(0) : p.toStringAsFixed(1);
   }
+}
+
+extension AttendanceStatusUi on AttendanceStatus {
+  String label(BuildContext context) => switch (this) {
+    AttendanceStatus.present => context.l10n.statusPresent,
+    AttendanceStatus.absent => context.l10n.statusAbsent,
+    AttendanceStatus.cancelled => context.l10n.statusCancelled,
+  };
+
+  /// Shape carries the meaning; color only repeats it.
+  IconData get icon => switch (this) {
+    AttendanceStatus.present => Icons.how_to_reg_outlined,
+    AttendanceStatus.absent => Icons.person_off_outlined,
+    AttendanceStatus.cancelled => Icons.event_busy_outlined,
+  };
+
+  StatusLevel get level => switch (this) {
+    AttendanceStatus.present => StatusLevel.safe,
+    AttendanceStatus.absent => StatusLevel.risk,
+    AttendanceStatus.cancelled => StatusLevel.neutral,
+  };
 }

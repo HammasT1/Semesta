@@ -189,4 +189,52 @@ void main() {
       expect(o.mustAttend, isNull);
     });
   });
+
+  group('whatIf', () {
+    AttendanceOutlook whatIf(int p, int t, {int attend = 0, int miss = 0}) =>
+        AttendanceCalculator.whatIf(
+          AttendanceTally(attended: p, held: t),
+          attend: attend,
+          miss: miss,
+          thresholdPercent: 75,
+          watchBuffer: 2,
+        );
+
+    test('nothing tried is the current outlook', () {
+      final o = whatIf(30, 36);
+      expect(o.tally, const AttendanceTally(attended: 30, held: 36));
+      expect(o.canMiss, 4);
+    });
+
+    test('missing exactly the margin lands on the minimum', () {
+      final o = whatIf(30, 36, miss: 4);
+      expect(o.tally, const AttendanceTally(attended: 30, held: 40));
+      expect(o.percent, 75);
+      expect(o.canMiss, 0);
+      expect(o.standing, AttendanceStanding.watch);
+    });
+
+    test('one more miss than the margin drops below it', () {
+      final o = whatIf(30, 36, miss: 5);
+      expect(o.standing, AttendanceStanding.atRisk);
+      expect(o.mustAttend, 3);
+    });
+
+    test('attending the required classes recovers: P=20, T=30', () {
+      expect(whatIf(20, 30, attend: 9).standing, AttendanceStanding.atRisk);
+      final o = whatIf(20, 30, attend: 10);
+      expect(o.percent, 75);
+      expect(o.mustAttend, 0);
+    });
+
+    test('works before any class is held', () {
+      final o = whatIf(0, 0, attend: 3, miss: 1);
+      expect(o.percent, 75);
+    });
+
+    test('negative counts are rejected', () {
+      expect(() => whatIf(1, 1, attend: -1), throwsArgumentError);
+      expect(() => whatIf(1, 1, miss: -1), throwsArgumentError);
+    });
+  });
 }

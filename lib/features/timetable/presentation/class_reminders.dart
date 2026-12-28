@@ -1,16 +1,13 @@
-import 'dart:ui';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:taxila_one/app/routes.dart';
 import 'package:taxila_one/core/notifications/notification_gateway.dart';
 import 'package:taxila_one/core/notifications/notification_providers.dart';
+import 'package:taxila_one/core/notifications/notification_text.dart';
 import 'package:taxila_one/core/settings/settings_providers.dart';
 import 'package:taxila_one/features/timetable/domain/class_reminder_planner.dart';
 import 'package:taxila_one/features/timetable/presentation/timetable_providers.dart';
-import 'package:taxila_one/l10n/l10n.dart';
 
 part 'class_reminders.g.dart';
 
@@ -77,10 +74,7 @@ Future<ClassReminderState> classReminderSync(Ref ref) async {
   final exact = await gateway.canScheduleExact();
   if (!ref.mounted) return none;
 
-  final l10n = _notificationLocalizations();
-  // The sync can run before Flutter's localization delegates have loaded
-  // date symbols, so load them here (idempotent and cheap).
-  await initializeDateFormatting(l10n.localeName);
+  final l10n = await notificationLocalizations();
   final timeFormat = DateFormat.jm(l10n.localeName);
   final plans = ClassReminderPlanner.plan(
     data.slots,
@@ -116,14 +110,4 @@ Future<ClassReminderState> classReminderSync(Ref ref) async {
     count++;
   }
   return (status: ClassReminderStatus.scheduled, count: count, exact: exact);
-}
-
-/// Notifications are built without a BuildContext, so use the device
-/// locale if the app supports it, else English.
-AppLocalizations _notificationLocalizations() {
-  final device = PlatformDispatcher.instance.locale;
-  final supported = AppLocalizations.supportedLocales.any(
-    (l) => l.languageCode == device.languageCode,
-  );
-  return lookupAppLocalizations(supported ? device : const Locale('en'));
 }

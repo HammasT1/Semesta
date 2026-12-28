@@ -22,14 +22,14 @@ class DriftProfileRepository implements ProfileRepository {
   Stream<Profile?> watch() =>
       (_db.select(_db.profiles)..where((p) => p.id.equals(_rowId)))
           .watchSingleOrNull()
-          .map((row) => row == null ? null : _toEntity(row));
+          .map((row) => row == null ? null : toEntity(row));
 
   @override
   Future<Profile?> load() => guardStorage('load profile', () async {
     final row = await (_db.select(
       _db.profiles,
     )..where((p) => p.id.equals(_rowId))).getSingleOrNull();
-    return row == null ? null : _toEntity(row);
+    return row == null ? null : toEntity(row);
   });
 
   @override
@@ -48,7 +48,7 @@ class DriftProfileRepository implements ProfileRepository {
         ),
   );
 
-  static Profile _toEntity(ProfileRow row) => Profile(
+  static Profile toEntity(ProfileRow row) => Profile(
     name: row.name,
     department: row.department,
     session: row.session,

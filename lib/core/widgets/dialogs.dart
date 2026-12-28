@@ -1,6 +1,7 @@
 import 'dart:developer' as developer;
 
 import 'package:flutter/material.dart';
+import 'package:taxila_one/app/app_config.dart';
 import 'package:taxila_one/core/errors/app_failure.dart';
 import 'package:taxila_one/l10n/l10n.dart';
 
@@ -57,6 +58,8 @@ void showFailureSnackBar(
     StorageFailure() => l10n.stateErrorStorage,
     ValidationFailure() => l10n.failureValidation,
     NotFoundFailure() => l10n.failureNotFound,
+    BackupFailure(tooNew: true) => l10n.restoreTooNew,
+    BackupFailure() => l10n.restoreInvalid(AppConfig.appName),
     _ => l10n.stateErrorGeneric,
   };
   ScaffoldMessenger.of(context)

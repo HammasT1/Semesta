@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:taxila_one/app/routes.dart';
 import 'package:taxila_one/core/clock.dart';
 import 'package:taxila_one/core/theme/app_theme.dart';
 import 'package:taxila_one/core/theme/tokens.dart';
@@ -30,7 +32,11 @@ class UpcomingDeadlines extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionHeader(title: l10n.homeDeadlinesSection),
+        SectionHeader(
+          title: l10n.homeDeadlinesSection,
+          actionLabel: l10n.actionSeeAll,
+          onAction: () => context.push(Routes.deadlines),
+        ),
         AsyncSection(
           value: deadlines,
           onRetry: () => ref.invalidate(openDeadlinesProvider),
@@ -90,88 +96,52 @@ class _DeadlineRow extends StatelessWidget {
 
     return Semantics(
       label: semantics,
+      button: true,
       excludeSemantics: true,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(deadline.kind.icon, color: colors.onSurfaceVariant),
-            const SizedBox(width: Spacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(deadline.title, style: context.text.titleSmall),
-                  Row(
-                    children: [
-                      if (overdue) ...[
-                        Icon(
-                          Icons.error_outline,
-                          size: IconSizes.sm,
-                          color: risk,
-                        ),
-                        const SizedBox(width: Spacing.xs),
-                      ],
-                      Expanded(
-                        child: Text(
-                          subtitle,
-                          style: context.text.bodySmall?.copyWith(
-                            color: overdue ? risk : null,
+      child: InkWell(
+        onTap: () => context.push(Routes.deadlineEdit(deadline.id)),
+        borderRadius: Radii.mdAll,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(deadline.kind.icon, color: colors.onSurfaceVariant),
+              const SizedBox(width: Spacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(deadline.title, style: context.text.titleSmall),
+                    Row(
+                      children: [
+                        if (overdue) ...[
+                          Icon(
+                            Icons.error_outline,
+                            size: IconSizes.sm,
+                            color: risk,
+                          ),
+                          const SizedBox(width: Spacing.xs),
+                        ],
+                        Expanded(
+                          child: Text(
+                            subtitle,
+                            style: context.text.bodySmall?.copyWith(
+                              color: overdue ? risk : null,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-            if (high) ...[
-              const SizedBox(width: Spacing.sm),
-              _HighPriority(label: l10n.priorityHigh),
+              if (high) ...[
+                const SizedBox(width: Spacing.sm),
+                const HighPriorityLabel(),
+              ],
             ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _HighPriority extends StatelessWidget {
-  const _HighPriority({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.secondaryContainer,
-        borderRadius: Radii.smAll,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Spacing.xs,
-          vertical: Spacing.xxs,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.priority_high,
-              size: IconSizes.sm,
-              color: colors.onSecondaryContainer,
-            ),
-            Text(
-              label,
-              maxLines: 1,
-              softWrap: false,
-              style: context.text.labelSmall?.copyWith(
-                color: colors.onSecondaryContainer,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -76,6 +76,13 @@ class MoreScreen extends ConsumerWidget {
             onTap: () => context.push(Routes.courses),
           ),
           ListTile(
+            leading: const Icon(Icons.event_note_outlined),
+            title: Text(l10n.deadlinesTitle),
+            subtitle: Text(l10n.deadlinesHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.deadlines),
+          ),
+          ListTile(
             leading: const Icon(Icons.person_outline),
             title: Text(l10n.profileEditTitle),
             subtitle: Text(l10n.moreProfileHint),
@@ -106,6 +113,13 @@ class MoreScreen extends ConsumerWidget {
               enabled: !busy,
               onTap: () => _exploreDemo(context, ref),
             ),
+          ListTile(
+            leading: const Icon(Icons.settings_outlined),
+            title: Text(l10n.settingsTitle),
+            subtitle: Text(l10n.settingsHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.settings),
+          ),
           _Section(title: l10n.moreAboutSection),
           ListTile(
             leading: const Icon(Icons.info_outline),

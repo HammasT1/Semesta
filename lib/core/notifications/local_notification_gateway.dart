@@ -125,18 +125,56 @@ class LocalNotificationGateway implements NotificationGateway {
       weekday: n.weekday,
       minuteOfDay: n.minuteOfDay,
     );
-    await _plugin.zonedSchedule(
+    await _schedule(
       id: n.id,
       title: n.title,
       body: n.body,
       payload: n.payload,
+      at: next,
+      channel: channel,
+      exact: exact,
+      weekly: true,
+    );
+  }
+
+  @override
+  Future<void> scheduleOnce(
+    OneTimeNotification n, {
+    required ReminderChannel channel,
+    required bool exact,
+  }) => _schedule(
+    id: n.id,
+    title: n.title,
+    body: n.body,
+    payload: n.payload,
+    at: n.at,
+    channel: channel,
+    exact: exact,
+    weekly: false,
+  );
+
+  Future<void> _schedule({
+    required int id,
+    required String title,
+    required String body,
+    required String? payload,
+    required DateTime at,
+    required ReminderChannel channel,
+    required bool exact,
+    required bool weekly,
+  }) async {
+    await _plugin.zonedSchedule(
+      id: id,
+      title: title,
+      body: body,
+      payload: payload,
       scheduledDate: tz.TZDateTime(
         _zone,
-        next.year,
-        next.month,
-        next.day,
-        next.hour,
-        next.minute,
+        at.year,
+        at.month,
+        at.day,
+        at.hour,
+        at.minute,
       ),
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
@@ -152,7 +190,9 @@ class LocalNotificationGateway implements NotificationGateway {
       androidScheduleMode: exact
           ? AndroidScheduleMode.exactAllowWhileIdle
           : AndroidScheduleMode.inexactAllowWhileIdle,
-      matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
+      matchDateTimeComponents: weekly
+          ? DateTimeComponents.dayOfWeekAndTime
+          : null,
     );
   }
 

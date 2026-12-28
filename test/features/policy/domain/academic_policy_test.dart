@@ -74,6 +74,23 @@ void main() {
       policy.copyWith(gradeBands: const []).validate(),
       contains(PolicyIssue.gradeBandsEmpty),
     );
+    for (final letters in [
+      ['A', ' '],
+      ['A', 'a '],
+    ]) {
+      expect(
+        policy
+            .copyWith(
+              gradeBands: [
+                GradeBand(letter: letters[0], minPercent: 50, points: 4),
+                GradeBand(letter: letters[1], minPercent: 0, points: 0),
+              ],
+            )
+            .validate(),
+        [PolicyIssue.gradeLettersInvalid],
+        reason: '$letters',
+      );
+    }
   });
 
   test('survives a JSON round trip, with schema version', () {

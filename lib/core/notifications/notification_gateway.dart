@@ -21,6 +21,27 @@ class WeeklyNotification {
   final String? payload;
 }
 
+/// A notification that fires once.
+class OneTimeNotification {
+  const OneTimeNotification({
+    required this.id,
+    required this.at,
+    required this.title,
+    required this.body,
+    this.payload,
+  });
+
+  final int id;
+
+  /// Wall-clock time in the app's time zone (Asia/Karachi).
+  final DateTime at;
+  final String title;
+  final String body;
+
+  /// Route to open when the notification is tapped.
+  final String? payload;
+}
+
 /// Text for the Android notification channel, already localized.
 class ReminderChannel {
   const ReminderChannel({
@@ -52,6 +73,12 @@ abstract interface class NotificationGateway {
 
   Future<void> scheduleWeekly(
     WeeklyNotification notification, {
+    required ReminderChannel channel,
+    required bool exact,
+  });
+
+  Future<void> scheduleOnce(
+    OneTimeNotification notification, {
     required ReminderChannel channel,
     required bool exact,
   });

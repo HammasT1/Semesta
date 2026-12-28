@@ -15,11 +15,13 @@ class SharedPrefsSettingsStore implements SettingsStore {
   static const _themeKey = 'theme';
   static const _classRemindersKey = 'class_reminders';
   static const _classLeadKey = 'class_reminder_lead_minutes';
+  static const _deadlineRemindersKey = 'deadline_reminders';
   static const Set<String> allowedKeys = {
     _modeKey,
     _themeKey,
     _classRemindersKey,
     _classLeadKey,
+    _deadlineRemindersKey,
   };
 
   final SharedPreferencesWithCache _prefs;
@@ -41,6 +43,7 @@ class SharedPrefsSettingsStore implements SettingsStore {
         ThemePreference.system,
     classReminders: _prefs.getBool(_classRemindersKey) ?? false,
     classReminderLeadMinutes: _lead(_prefs.getInt(_classLeadKey)),
+    deadlineReminders: _prefs.getBool(_deadlineRemindersKey) ?? true,
   );
 
   /// Unknown or missing values fall back to the default lead time.
@@ -60,6 +63,7 @@ class SharedPrefsSettingsStore implements SettingsStore {
     await _prefs.setString(_themeKey, settings.theme.name);
     await _prefs.setBool(_classRemindersKey, settings.classReminders);
     await _prefs.setInt(_classLeadKey, settings.classReminderLeadMinutes);
+    await _prefs.setBool(_deadlineRemindersKey, settings.deadlineReminders);
   }
 
   static T? _byName<T extends Enum>(List<T> values, String? name) {

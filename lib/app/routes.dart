@@ -28,4 +28,9 @@ abstract final class Routes {
   static const profileEdit = '/more/profile';
   static const profileSetupFromMore = '/more/own-data';
   static const about = '/more/about';
+  static const deadlines = '/more/deadlines';
+  static const deadlineNew = '/more/deadlines/new';
+  static String deadlineEdit(int id) => '/more/deadlines/$id';
+  static const settings = '/more/settings';
+  static const policyEditor = '/more/settings/policy';
 }

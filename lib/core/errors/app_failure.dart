@@ -40,7 +40,10 @@ final class NotFoundFailure extends AppFailure {
 
 /// A backup file could not be written, read or understood.
 final class BackupFailure extends AppFailure {
-  const BackupFailure(super.message, {super.cause});
+  const BackupFailure(super.message, {super.cause, this.tooNew = false});
+
+  /// The file is a backup, but from a newer app version.
+  final bool tooNew;
 
   @override
   String get kind => 'backup';

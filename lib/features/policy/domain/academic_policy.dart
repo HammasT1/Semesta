@@ -55,6 +55,7 @@ enum PolicyIssue {
   gradeBandsNotDescending,
   gradeBandsMissingZero,
   gradePointsOutOfRange,
+  gradeLettersInvalid,
   weightsNotHundred,
   deficiencyOutOfRange,
 }
@@ -175,6 +176,13 @@ abstract class AcademicPolicy with _$AcademicPolicy {
       }
       if (gradeBands.any((b) => b.points < 0 || b.points > maxGradePoints)) {
         issues.add(PolicyIssue.gradePointsOutOfRange);
+      }
+      final letters = [
+        for (final b in gradeBands) b.letter.trim().toUpperCase(),
+      ];
+      if (letters.any((l) => l.isEmpty) ||
+          letters.toSet().length != letters.length) {
+        issues.add(PolicyIssue.gradeLettersInvalid);
       }
     }
     const epsilon = 0.001;

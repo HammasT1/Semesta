@@ -31,6 +31,9 @@ class AppSettingsController extends _$AppSettingsController {
     return _save(state.copyWith(classReminderLeadMinutes: minutes));
   }
 
+  Future<void> setDeadlineReminders({required bool enabled}) =>
+      _save(state.copyWith(deadlineReminders: enabled));
+
   Future<void> _save(AppSettings next) async {
     await ref.read(settingsStoreProvider).write(next);
     state = next;

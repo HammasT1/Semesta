@@ -28,6 +28,11 @@ abstract class AppSettings with _$AppSettings {
 
     /// Minutes before each class to remind; one of [reminderLeadOptions].
     @Default(10) int classReminderLeadMinutes,
+
+    /// Master switch for deadline reminders. Each deadline also has its
+    /// own lead time (or none). Permission is asked the first time a
+    /// deadline with a reminder is saved.
+    @Default(true) bool deadlineReminders,
   }) = _AppSettings;
 
   const AppSettings._();

@@ -8,6 +8,9 @@ abstract final class AppConfig {
   /// Short form used inside the placeholder logo.
   static const String monogram = 'T1';
 
+  /// Start of backup file names, e.g. `taxila-one-backup-2026-10-14.json`.
+  static const String backupFilePrefix = 'taxila-one-backup';
+
   /// Path of a logo image under `assets/`, or `null` to draw the monogram
   /// placeholder. When you add the logo, register it under `flutter/assets`
   /// in pubspec.yaml and set the path here.

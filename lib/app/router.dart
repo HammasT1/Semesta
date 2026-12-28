@@ -9,14 +9,18 @@ import 'package:taxila_one/features/attendance/presentation/attendance_screen.da
 import 'package:taxila_one/features/attendance/presentation/course_attendance_screen.dart';
 import 'package:taxila_one/features/courses/presentation/course_form_screen.dart';
 import 'package:taxila_one/features/courses/presentation/course_list_screen.dart';
+import 'package:taxila_one/features/deadlines/presentation/deadline_form_screen.dart';
+import 'package:taxila_one/features/deadlines/presentation/deadlines_screen.dart';
 import 'package:taxila_one/features/home/presentation/home_screen.dart';
 import 'package:taxila_one/features/more/presentation/about_screen.dart';
 import 'package:taxila_one/features/more/presentation/more_screen.dart';
 import 'package:taxila_one/features/onboarding/presentation/welcome_screen.dart';
 import 'package:taxila_one/features/planner/presentation/course_plan_screen.dart';
+import 'package:taxila_one/features/policy/presentation/policy_editor_screen.dart';
 import 'package:taxila_one/features/profile/presentation/profile_form_screen.dart';
 import 'package:taxila_one/features/results/presentation/grades_screen.dart';
 import 'package:taxila_one/features/results/presentation/result_form_screen.dart';
+import 'package:taxila_one/features/settings/presentation/settings_screen.dart';
 import 'package:taxila_one/features/timetable/presentation/slot_form_screen.dart';
 import 'package:taxila_one/features/timetable/presentation/timetable_screen.dart';
 
@@ -27,12 +31,19 @@ part 'router.g.dart';
 final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
 /// A full-screen page above the tab bar (forms and details).
-GoRoute _page(String path, Widget Function(GoRouterState state) build) =>
-    GoRoute(
-      path: path,
-      parentNavigatorKey: _rootKey,
-      builder: (context, state) => build(state),
-    );
+GoRoute _page(
+  String path,
+  Widget Function(GoRouterState state) build, {
+  List<RouteBase> routes = const [],
+}) => GoRoute(
+  path: path,
+  parentNavigatorKey: _rootKey,
+  builder: (context, state) => build(state),
+  routes: routes,
+);
+
+int _idParam(GoRouterState state) =>
+    int.tryParse(state.pathParameters['id'] ?? '') ?? -1;
 
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
@@ -97,10 +108,7 @@ GoRouter router(Ref ref) {
                   ),
                   _page(
                     'slot/:id',
-                    (state) => SlotFormScreen(
-                      slotId:
-                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
-                    ),
+                    (state) => SlotFormScreen(slotId: _idParam(state)),
                   ),
                 ],
               ),
@@ -114,10 +122,8 @@ GoRouter router(Ref ref) {
                 routes: [
                   _page(
                     'course/:id',
-                    (state) => CourseAttendanceScreen(
-                      courseId:
-                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
-                    ),
+                    (state) =>
+                        CourseAttendanceScreen(courseId: _idParam(state)),
                   ),
                 ],
               ),
@@ -131,10 +137,7 @@ GoRouter router(Ref ref) {
                 routes: [
                   _page(
                     'course/:id',
-                    (state) => CoursePlanScreen(
-                      courseId:
-                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
-                    ),
+                    (state) => CoursePlanScreen(courseId: _idParam(state)),
                   ),
                   // Before 'results/:id', so "new" is not read as an id.
                   _page(
@@ -147,10 +150,7 @@ GoRouter router(Ref ref) {
                   ),
                   _page(
                     'results/:id',
-                    (state) => ResultFormScreen(
-                      resultId:
-                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
-                    ),
+                    (state) => ResultFormScreen(resultId: _idParam(state)),
                   ),
                 ],
               ),
@@ -166,10 +166,7 @@ GoRouter router(Ref ref) {
                   _page('courses/new', (_) => const CourseFormScreen()),
                   _page(
                     'courses/:id',
-                    (state) => CourseFormScreen(
-                      courseId:
-                          int.tryParse(state.pathParameters['id'] ?? '') ?? -1,
-                    ),
+                    (state) => CourseFormScreen(courseId: _idParam(state)),
                   ),
                   _page(
                     'profile',
@@ -180,6 +177,26 @@ GoRouter router(Ref ref) {
                     (_) => const ProfileFormScreen(mode: ProfileFormMode.setup),
                   ),
                   _page('about', (_) => const AboutScreen()),
+                  _page(
+                    'deadlines',
+                    (_) => const DeadlinesScreen(),
+                    routes: [
+                      // Before ':id', so "new" is not read as an id.
+                      _page('new', (_) => const DeadlineFormScreen()),
+                      _page(
+                        ':id',
+                        (state) =>
+                            DeadlineFormScreen(deadlineId: _idParam(state)),
+                      ),
+                    ],
+                  ),
+                  _page(
+                    'settings',
+                    (_) => const SettingsScreen(),
+                    routes: [
+                      _page('policy', (_) => const PolicyEditorScreen()),
+                    ],
+                  ),
                 ],
               ),
             ],

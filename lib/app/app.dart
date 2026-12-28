@@ -9,6 +9,7 @@ import 'package:taxila_one/core/settings/app_settings.dart';
 import 'package:taxila_one/core/settings/settings_providers.dart';
 import 'package:taxila_one/core/theme/app_theme.dart';
 import 'package:taxila_one/core/theme/motion.dart';
+import 'package:taxila_one/features/deadlines/presentation/deadline_reminders.dart';
 import 'package:taxila_one/features/timetable/presentation/class_reminders.dart';
 import 'package:taxila_one/l10n/l10n.dart';
 
@@ -27,8 +28,11 @@ class _TaxilaOneAppState extends ConsumerState<TaxilaOneApp> {
     super.initState();
     // Coming back from system settings may have changed notification
     // permission, so bring reminders back in step.
+    // Deadline reminders whose time passed while away are dropped too.
     _lifecycle = AppLifecycleListener(
-      onResume: () => ref.invalidate(classReminderSyncProvider),
+      onResume: () => ref
+        ..invalidate(classReminderSyncProvider)
+        ..invalidate(deadlineReminderSyncProvider),
     );
   }
 
@@ -38,20 +42,28 @@ class _TaxilaOneAppState extends ConsumerState<TaxilaOneApp> {
     super.dispose();
   }
 
+  static void _logFailure(String message, AsyncValue<Object?> value) {
+    if (value case AsyncError(:final error, :final stackTrace)) {
+      developer.log(
+        message,
+        name: 'taxila_one',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     // Keeps reminders in sync for the life of the app, and reports any
     // failure instead of dropping it.
-    ref.listen(classReminderSyncProvider, (_, next) {
-      if (next case AsyncError(:final error, :final stackTrace)) {
-        developer.log(
-          'Class reminder sync failed',
-          name: 'taxila_one',
-          error: error,
-          stackTrace: stackTrace,
-        );
-      }
-    });
+    ref
+      ..listen(classReminderSyncProvider, (_, next) {
+        _logFailure('Class reminder sync failed', next);
+      })
+      ..listen(deadlineReminderSyncProvider, (_, next) {
+        _logFailure('Deadline reminder sync failed', next);
+      });
     final theme = ref.watch(
       appSettingsControllerProvider.select((s) => s.theme),
     );

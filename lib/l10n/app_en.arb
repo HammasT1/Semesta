@@ -972,5 +972,270 @@
     }
   },
   "markDeleted": "Marks deleted",
-  "gpaSgpa": "SGPA"
+  "gpaSgpa": "SGPA",
+  "deadlinesTitle": "Deadlines",
+  "deadlinesHint": "Assignments, quizzes and exams",
+  "deadlineAdd": "Add deadline",
+  "deadlineEdit": "Edit deadline",
+  "deadlineBucketOverdue": "Overdue",
+  "deadlineBucketToday": "Today",
+  "deadlineBucketThisWeek": "Next 7 days",
+  "deadlineBucketLater": "Later",
+  "deadlinesDone": "Completed ({count})",
+  "@deadlinesDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deadlinesEmptyTitle": "Nothing due",
+  "deadlinesEmptyHint": "Add assignments, quizzes and exams to see what's coming.",
+  "deadlinesAllDone": "Everything is done. Completed items are below.",
+  "deadlineMarkDone": "Mark {title} done",
+  "@deadlineMarkDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deadlineMarkOpen": "Mark {title} not done",
+  "@deadlineMarkOpen": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deadlineCompleted": "Marked done",
+  "deadlineReopened": "Marked not done",
+  "deadlineDoneOn": "Done {when}",
+  "@deadlineDoneOn": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "deadlineFieldKind": "Type",
+  "deadlineFieldTitle": "Title",
+  "deadlineFieldCourse": "Course",
+  "deadlineNoCourse": "No course",
+  "deadlineFieldDue": "Due",
+  "deadlineFieldPriority": "Priority",
+  "deadlineFieldReminder": "Reminder",
+  "deadlineReminderNone": "No reminder",
+  "deadlineReminderBefore": "{lead} before",
+  "@deadlineReminderBefore": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
+  "deadlineFieldNotes": "Notes",
+  "deadlineDeleteTitle": "Delete this deadline?",
+  "deadlineDeleteMessage": "Its reminder is cancelled too. This cannot be undone.",
+  "deadlineRemindersOff": "Deadline reminders are off in Settings.",
+  "deadlineReminderBlocked": "Notifications are blocked, so this reminder won't show.",
+  "deadlineReminderPast": "This reminder time has already passed.",
+  "deadlineReminderAt": "Reminder {when}",
+  "@deadlineReminderAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHoursLong": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@durationHoursLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationDaysLong": "{count, plural, =1{1 day} other{{count} days}}",
+  "@durationDaysLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationWeeksLong": "{count, plural, =1{1 week} other{{count} weeks}}",
+  "@durationWeeksLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderChannelDeadlines": "Deadline reminders",
+  "reminderChannelDeadlinesDescription": "Reminders before assignments, quizzes and exams are due.",
+  "reminderDeadlineBody": "{course} · due {due}",
+  "@reminderDeadlineBody": {
+    "placeholders": {
+      "course": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderDeadlineBodyNoCourse": "Due {due}",
+  "@reminderDeadlineBodyNoCourse": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "settingsHint": "Theme, notifications, rules and backup",
+  "settingsAppearance": "Appearance",
+  "themeSystem": "Use device setting",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsNotifications": "Notifications",
+  "settingsClassReminders": "Class reminders",
+  "settingsClassRemindersOn": "On, {lead} before each class",
+  "@settingsClassRemindersOn": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsOff": "Off",
+  "settingsDeadlineReminders": "Deadline reminders",
+  "settingsDeadlineRemindersHint": "Each deadline sets its own reminder time.",
+  "settingsDeadlineScheduled": "{count, plural, =1{1 reminder scheduled} other{{count} reminders scheduled}}",
+  "@settingsDeadlineScheduled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsDeadlineNone": "No upcoming deadline has a reminder.",
+  "settingsNotificationsBlocked": "Notifications are blocked for this app.",
+  "settingsAllowNotifications": "Allow notifications",
+  "settingsRules": "Academic rules",
+  "settingsPolicy": "Academic policy",
+  "settingsPolicyHint": "Minimum attendance {percent}%, grade scale and weights",
+  "@settingsPolicyHint": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsData": "Your data",
+  "settingsBackup": "Back up",
+  "settingsBackupHint": "Save this mode's data as a file you can keep",
+  "settingsRestore": "Restore",
+  "settingsRestoreHint": "Replace this mode's data with a backup file",
+  "settingsDeleteAll": "Delete all data",
+  "settingsDeleteAllHint": "Erase everything on this phone and start over",
+  "settingsModeNote": "Backup, restore and the academic policy apply to {mode} mode.",
+  "@settingsModeNote": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "dataModeDemo": "demo",
+  "dataModePersonal": "personal",
+  "backupSubject": "{app} backup",
+  "@backupSubject": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreConfirmTitle": "Replace your data?",
+  "restoreConfirmMessage": "Everything in {mode} mode will be replaced with the backup from {date}. This cannot be undone.",
+  "@restoreConfirmMessage": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreConfirm": "Replace",
+  "restoreDone": "Backup restored",
+  "restoreInvalid": "This file isn't a {app} backup, or it's damaged. Nothing was changed.",
+  "@restoreInvalid": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreTooNew": "This backup is from a newer version of the app. Update the app, then try again.",
+  "deleteAllTitle": "Delete all data?",
+  "deleteAllMessage": "Your courses, timetable, attendance, marks, results and deadlines are erased from this phone, in both personal and demo mode. Back up first if you might need them. This cannot be undone.",
+  "deleteAllConfirm": "Delete everything",
+  "policyTitle": "Academic policy",
+  "policySource": "Based on: {source}",
+  "@policySource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "policyEdited": "Edited by you",
+  "policyAttendanceSection": "Attendance",
+  "policyMinAttendance": "Minimum attendance (%)",
+  "policyWatchBuffer": "Show Watch when you can miss this many or fewer",
+  "policyGradesSection": "Grade scale",
+  "policyGradesHint": "Highest first. The lowest grade starts at 0%.",
+  "policyBandLetter": "Grade",
+  "policyBandMin": "From %",
+  "policyBandPoints": "Points",
+  "policyAddBand": "Add grade",
+  "policyRemoveBand": "Remove grade {letter}",
+  "@policyRemoveBand": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "policyWeightsSection": "Weights (%)",
+  "policyWeightsTheoryLab": "Theory + lab courses",
+  "policyWeightsTheory": "Theory courses",
+  "policyWeightsLab": "Lab-only courses",
+  "policyWeightsTotal": "Total {total}%",
+  "@policyWeightsTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "policyStandingSection": "Standing",
+  "policyDeficient": "Academically deficient below CGPA",
+  "policyIssueAttendance": "Minimum attendance must be from 1 to 100.",
+  "policyIssueBandsEmpty": "Add at least one grade.",
+  "policyIssueBandsOrder": "Grades must go from highest to lowest: each one starts at a lower percentage with no more points.",
+  "policyIssueBandsZero": "The lowest grade must start at 0%.",
+  "policyIssuePoints": "Points must be from 0 to 4.",
+  "policyIssueLetters": "Each grade needs a name, and names must be different.",
+  "policyIssueWeights": "Each set of weights must add up to 100.",
+  "policyIssueDeficiency": "The deficiency line must be from 0 to 4.",
+  "policyReset": "Reset to prospectus",
+  "policyResetTitle": "Reset the academic rules?",
+  "policyResetMessage": "Your edits are replaced with the values from the prospectus.",
+  "policySaved": "Academic rules saved",
+  "policyFixIssues": "Fix the problems listed to save."
 }

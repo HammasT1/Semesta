@@ -16,6 +16,7 @@ class FakeNotificationGateway implements NotificationGateway {
   int permissionRequests = 0;
   int exactRequests = 0;
   final Map<int, WeeklyNotification> scheduled = {};
+  final Map<int, OneTimeNotification> scheduledOnce = {};
 
   @override
   Future<bool> isPermitted() async => permitted;
@@ -40,10 +41,23 @@ class FakeNotificationGateway implements NotificationGateway {
   }) async => scheduled[notification.id] = notification;
 
   @override
-  Future<Set<int>> pendingIds() async => scheduled.keys.toSet();
+  Future<void> scheduleOnce(
+    OneTimeNotification notification, {
+    required ReminderChannel channel,
+    required bool exact,
+  }) async => scheduledOnce[notification.id] = notification;
+
+  @override
+  Future<Set<int>> pendingIds() async => {
+    ...scheduled.keys,
+    ...scheduledOnce.keys,
+  };
 
   @override
   Future<void> cancel(Iterable<int> ids) async {
-    ids.forEach(scheduled.remove);
+    for (final id in ids) {
+      scheduled.remove(id);
+      scheduledOnce.remove(id);
+    }
   }
 }
